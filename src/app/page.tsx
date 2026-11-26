@@ -1,69 +1,27 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Cable, Check, HardDrive, ShieldCheck, Sun, Wind, Building2 } from "lucide-react";
+import { categories } from "@/data/categories";
+import { products } from "@/data/products";
+import { ProductCard } from "@/components/site";
+
+const icons = [HardDrive, Cable, ShieldCheck, Sun, Wind, Building2];
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <main>
+    <section className="hero"><div className="hero-image" /><div className="hero-shade" /><div className="container hero-content"><div className="hero-copy"><span className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> PARTENAIRE DE VOS OPÉRATIONS</span><h1>Les bons équipements.<br /><em>Les bons projets.</em></h1><p>RCOM accompagne les organisations dans leurs projets d’équipement, d’infrastructure et d’aménagement, avec une approche claire du besoin au déploiement.</p><div className="hero-actions"><Link className="button button-orange" href="/solutions">Découvrir nos solutions <ArrowRight size={17} /></Link><Link className="button button-outline-light" href="/catalogue">Explorer le catalogue</Link></div><div className="hero-proof"><span><Check size={14} /> Approche orientée projet</span><span><Check size={14} /> Demande de devis centralisée</span></div></div><div className="hero-caption"><span>01 — 06</span><span>Technologies au service du terrain</span><span className="caption-line" /></div></div></section>
+
+    <section className="intro-strip"><div className="container intro-strip-inner"><span>UN INTERLOCUTEUR POUR VOS BESOINS</span><p>Informatique <b>·</b> Réseaux <b>·</b> Sûreté <b>·</b> Énergie <b>·</b> Confort <b>·</b> Aménagement</p><Link href="/a-propos">Découvrir RCOM <ArrowUpRight size={15} /></Link></div></section>
+
+    <section className="section expertise-section"><div className="container"><div className="section-heading"><div><span className="eyebrow">CE QUE NOUS COUVRONS</span><h2>Des solutions qui suivent<br />vos enjeux de terrain.</h2></div><p>De l’équipement d’un poste à la mise en cohérence d’un site, nous réunissons les familles nécessaires à votre projet.</p></div><div className="expertise-grid">{categories.map((category, index) => { const Icon = icons[index]; return <Link href={`/catalogue?categorie=${category.slug}`} key={category.slug} className="expertise-card"><span className="expertise-icon"><Icon size={19} strokeWidth={1.7} /></span><span className="expertise-number">0{index + 1}</span><h3>{category.name}</h3><p>{category.short}</p><span className="card-arrow"><ArrowUpRight size={16} /></span></Link>; })}</div></div></section>
+
+    <section className="section catalog-preview"><div className="container"><div className="section-heading"><div><span className="eyebrow">SÉLECTION DU CATALOGUE</span><h2>Des exemples pour<br />poser le bon cahier des charges.</h2></div><Link className="text-link large-link" href="/catalogue">Tout le catalogue <ArrowRight size={16} /></Link></div><div className="product-grid">{products.filter((p) => p.featured).slice(0, 3).map((product) => <ProductCard key={product.slug} product={product} />)}</div><p className="demo-note">Les références, marques et caractéristiques présentées sont fictives et servent uniquement à illustrer le parcours. Aucun prix officiel n’est affiché.</p></div></section>
+
+    <section className="solutions-band"><div className="container solutions-layout"><div className="solutions-image"><div className="image-note"><span className="note-index">R/01</span><span>Une lecture globale<br />de vos besoins.</span></div></div><div className="solutions-copy"><span className="eyebrow eyebrow-light">UNE APPROCHE PAR USAGE</span><h2>Un projet commence<br />par le contexte.</h2><p>Une agence à équiper, un site à sécuriser, une activité à maintenir pendant les coupures : le point de départ est le besoin opérationnel.</p><div className="solution-points"><div><span>01</span><p><strong>Comprendre le site</strong><br />Usages, contraintes, équipes et calendrier.</p></div><div><span>02</span><p><strong>Assembler les bons lots</strong><br />Des équipements cohérents pour chaque environnement.</p></div><div><span>03</span><p><strong>Préparer la suite</strong><br />Une demande lisible pour les équipes projet et achats.</p></div></div><Link className="button button-outline-light" href="/solutions">Voir nos solutions <ArrowRight size={16} /></Link></div></div></section>
+
+    <section className="section advantage-section"><div className="container advantage-layout"><div className="advantage-heading"><span className="eyebrow">POUR LES ORGANISATIONS QUI AVANCENT</span><h2>Un partenaire utile<br />à chaque étape.</h2><p>Les bons choix se font en tenant compte de l’usage, de l’environnement et des objectifs du projet.</p><Link className="text-link" href="/a-propos">En savoir plus sur RCOM <ArrowRight size={15} /></Link></div><div className="advantage-list"><article><span>01</span><div><h3>Lecture transversale</h3><p>Des compétences qui relient les équipements, les infrastructures et les besoins des équipes.</p></div><ArrowUpRight size={18} /></article><article><span>02</span><div><h3>Des besoins bien cadrés</h3><p>Des échanges qui facilitent la définition des lots et des spécifications attendues.</p></div><ArrowUpRight size={18} /></article><article><span>03</span><div><h3>Une demande, plusieurs familles</h3><p>Rassemblez plusieurs références dans un seul dossier de devis.</p></div><ArrowUpRight size={18} /></article><article><span>04</span><div><h3>Des réponses adaptées au contexte</h3><p>Entreprises, banques, ONG et institutions ont des contraintes propres à leur activité.</p></div><ArrowUpRight size={18} /></article></div></div></section>
+
+    <section className="partner-section"><div className="container partner-inner"><div><span className="eyebrow">UN ÉCOSYSTÈME OUVERT</span><h2>Les marques présentées sont des exemples.</h2><p>Aucun partenariat commercial n’est revendiqué dans cette démonstration.</p></div><div className="brand-list"><span>AXIOM</span><span>NORDIS</span><span>LUMEN</span><span>HELIA</span><span>BOREALIS</span></div></div></section>
+
+    <section className="cta-section"><div className="container cta-inner"><div><span className="eyebrow eyebrow-light">VOTRE PROCHAIN PROJET</span><h2>Parlons de ce que<br />vous cherchez à accomplir.</h2></div><div><p>Partagez votre contexte, vos priorités et votre calendrier. Nous construirons la suite avec vous.</p><Link className="button button-orange" href="/contact">Échanger avec RCOM <ArrowRight size={16} /></Link></div></div></section>
+  </main>;
 }
